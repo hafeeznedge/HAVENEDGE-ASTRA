@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Havenedge Property Management</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<!-- AOS Animation Library -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+<style>
+/* ===== RESET ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body { color:#333; background:#fff; overflow-x:hidden; }
+
+/* ===== NAVBAR ===== */
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(0,0,0,0.3);
+  transition:background 0.3s ease;
+}
+
+.logo-container {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end; /* logo on right */
+}
+
+.logo-container img {
+  height:65px;
+  width:200px;
+  object-fit:contain;
+  display:block;
+}
+
+nav ul {
+  display:flex;
+  list-style:none;
+  gap:35px;
+}
+
+nav ul li a {
+  text-decoration:none;
+  color:white;
+  font-weight:500;
+  transition:0.3s;
+}
+
+nav ul li a:hover {
+  color:#ffda6b;
+}
+
+.menu-toggle {
+  display:none;
+  color:white;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  height:100vh;
+  background:url("hero background.png") center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 8%;
+  position:relative;
+  color:white;
+  overflow:hidden;
+}
+.hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+}
+.hero-content {
+  position:relative;
+  z-index:1;
+  max-width:45%;
+  animation:fadeInUp 1.2s ease forwards;
+}
+.hero-content h1 { font-size:3.2rem; margin-bottom:15px; font-weight:700; }
+.hero-content p { line-height:1.6; opacity:0.95; }
+.hero-content button {
+  margin-top:25px;
+  padding:14px 32px;
+  border:none;
+  background:#ffda6b;
+  font-size:17px;
+  font-weight:600;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+  animation:pulse 2s infinite;
+}
+.hero-content button:hover { transform:scale(1.1); box-shadow:0 6px 20px rgba(255,218,107,0.4); }
+.hero img.illustration { width:45%; z-index:1; animation:slideInRight 1.3s ease forwards; }
+
+/* ===== MID IMAGE ===== */
+.mid-image {
+  position:relative;
+  height:70vh;
+  background:url("mid-image.jpg") center/cover no-repeat;
+  background-attachment:fixed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.mid-image::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+}
+.mid-image h2 {
+  position:relative;
+  z-index:1;
+  color:white;
+  font-size:2.5rem;
+  text-shadow:0 3px 10px rgba(0,0,0,0.5);
+  animation:fadeIn 2s ease forwards;
+}
+
+/* ===== EXISTING SECTIONS ===== */
+.services { padding:90px 8%; text-align:center; }
+.services h2 { font-size:2.8rem; margin-bottom:55px; font-weight:700; }
+.service-container { display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px; }
+.service-box {
+  background:white;
+  border-radius:12px;
+  padding:35px 25px;
+  width:22%;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+  transition:0.4s;
+  transform:translateY(20px);
+}
+.service-box:hover {
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 8px 22px rgba(0,0,0,0.15);
+}
+.service-box i { font-size:40px; margin-bottom:15px; color:#7c2fe6; transition:0.3s; }
+.service-box:hover i { transform:rotate(10deg) scale(1.2); }
+
+.overview {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:100px 8%;
+  gap:50px;
+  background:#f9fafc;
+}
+.overview-text { flex:1; }
+.overview-text h2 { font-size:2.7rem; font-weight:700; margin-bottom:25px; }
+.overview-img img {
+  width:400px;
+  border-radius:15px;
+  box-shadow:0 6px 25px rgba(0,0,0,0.15);
+  transition:transform 0.5s ease;
+}
+.overview-img img:hover { transform:scale(1.05); }
+
+.choose { text-align:center; padding:100px 8%; }
+.choose-container { display:flex; justify-content:center; flex-wrap:wrap; gap:40px; }
+.choose-box {
+  width:28%;
+  background:white;
+  border-radius:15px;
+  padding:35px;
+  box-shadow:0 6px 25px rgba(0,0,0,0.08);
+  transition:0.4s;
+}
+.choose-box:hover { transform:translateY(-10px); box-shadow:0 8px 30px rgba(0,0,0,0.12); }
+.choose-box i { font-size:50px; color:#7c2fe6; transition:0.4s; }
+.choose-box:hover i { color:#ffda6b; transform:scale(1.2); }
+
+.cta {
+  text-align:center;
+  padding:100px 8%;
+  background:linear-gradient(135deg,#4a00e0,#8e2de2);
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+.cta::before {
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,rgba(255,255,255,0.1),transparent 60%);
+  animation:moveGlow 6s infinite linear;
+}
+@keyframes moveGlow {
+  0%{transform:translate(-30%,-30%) rotate(0deg);}
+  100%{transform:translate(30%,30%) rotate(360deg);}
+}
+.cta button {
+  background:#ffda6b;
+  border:none;
+  padding:15px 40px;
+  border-radius:50px;
+  font-weight:600;
+  font-size:16px;
+  color:#333;
+  cursor:pointer;
+  transition:0.4s ease;
+}
+.cta button:hover { transform:scale(1.08); box-shadow:0 4px 20px rgba(255,218,107,0.5); }
+
+footer { padding:25px; text-align:center; background:#1d1d1d; color:white; }
+
+/* ===== NEW SECTIONS ===== */
+.testimonials {
+  padding:90px 8%;
+  background:#f8f9fc;
+  text-align:center;
+}
+.testimonials h2 { font-size:2.5rem; margin-bottom:40px; }
+.testimonial-container {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+}
+.testimonial-box {
+  width:30%;
+  background:white;
+  border-radius:12px;
+  padding:30px;
+  box-shadow:0 6px 25px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+.testimonial-box:hover { transform:translateY(-10px); }
+.testimonial-box p { font-style:italic; margin-bottom:15px; }
+.testimonial-box h4 { color:#7c2fe6; }
+
+.pricing {
+  padding:100px 8%;
+  text-align:center;
+  background:#fff;
+}
+.pricing h2 { font-size:2.8rem; margin-bottom:40px; }
+.pricing-container {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:40px;
+}
+.price-card {
+  width:28%;
+  background:#fafafa;
+  border-radius:15px;
+  padding:40px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+.price-card:hover { transform:translateY(-10px); }
+.price-card h3 { margin-bottom:15px; font-size:1.8rem; color:#7c2fe6; }
+.price-card p { font-size:1.2rem; margin-bottom:20px; }
+.price-card ul { list-style:none; margin-bottom:25px; text-align:left; }
+.price-card ul li { padding:8px 0; }
+.price-card button {
+  background:#ffda6b;
+  border:none;
+  padding:12px 25px;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+.price-card button:hover { transform:scale(1.05); }
+
+.faq {
+  padding:100px 8%;
+  background:#f9fafc;
+}
+.faq h2 { text-align:center; margin-bottom:40px; font-size:2.5rem; }
+.faq-item {
+  margin-bottom:20px;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+.faq-item h4 { color:#7c2fe6; margin-bottom:8px; }
+
+.contact {
+  padding:100px 8%;
+  background:linear-gradient(135deg,#6a11cb,#2575fc);
+  color:white;
+  text-align:center;
+}
+.contact h2 { font-size:2.8rem; margin-bottom:20px; }
+.contact form {
+  max-width:600px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.contact input, .contact textarea {
+  padding:12px;
+  border:none;
+  border-radius:6px;
+  outline:none;
+}
+.contact button {
+  background:#ffda6b;
+  border:none;
+  padding:12px;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+  color:#333;
+}
+
+/* ===== ANIMATIONS & RESPONSIVE ===== */
+@keyframes fadeInUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+@keyframes slideInRight { from{opacity:0;transform:translateX(50px);} to{opacity:1;transform:translateX(0);} }
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
+
+@media(max-width:768px){
+  nav{padding:15px 6%;justify-content:space-between;}
+  .menu-toggle{display:block;}
+  .logo-container{flex:1;justify-content:flex-end;}
+  nav ul{flex-direction:column;align-items:center;background:rgba(0,0,0,0.95);position:absolute;top:80px;right:0;width:100%;display:none;text-align:center;padding:25px 0;gap:25px;}
+  nav.active ul{display:flex;}
+  .service-box,.choose-box,.price-card,.testimonial-box{width:100%;}
+  .overview{flex-direction:column;}
+  .hero{flex-direction:column;text-align:center;}
+  .hero-content{max-width:90%;}
+  .hero img.illustration{width:80%;}
+}
+
+nav.scrolled {
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(6px);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#overview">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="logo-container">
+    <img src="your-logo.png" alt="Havenedge Logo">
+  </div>
+  <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="hero-content" data-aos="fade-right">
+    <h1>Your Property Matters!</h1>
+    <p>Comprehensive property management and tenant services to protect and grow your investment.</p>
+    <button>Manage My Property</button>
+  </div>
+  <img src="hero-1-img.png" alt="Property" class="illustration" data-aos="fade-left">
+</section>
+
+<!-- ===== MID IMAGE ===== -->
+<div class="mid-image" data-aos="fade">
+  <h2>Trust Havenedge for hassle-free property management</h2>
+</div>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="services">
+  <h2>Our Services</h2>
+  <div class="service-container" data-aos="fade-up">
+    <div class="service-box"><i class="fas fa-home"></i><h3>Property Maintenance</h3><p>Ensuring your property stays in excellent condition with timely maintenance and care.</p></div>
+    <div class="service-box"><i class="fas fa-users"></i><h3>Tenant Management</h3><p>We handle tenant screening, rent collection, and all communication on your behalf.</p></div>
+    <div class="service-box"><i class="fas fa-chart-line"></i><h3>Investment Growth</h3><p>Maximize returns through expert property valuation and market insights.</p></div>
+    <div class="service-box"><i class="fas fa-file-signature"></i><h3>Legal & Documentation</h3><p>Comprehensive documentation and legal support to protect your ownership rights.</p></div>
+  </div>
+</section>
+
+<!-- ===== OVERVIEW ===== -->
+<section id="overview" class="overview">
+  <div class="overview-text" data-aos="fade-right">
+    <h2>About Havenedge</h2>
+    <p>We are a trusted property management company dedicated to helping property owners get peace of mind. From managing tenants to optimizing returns, we cover it all with transparency and professionalism.</p>
+  </div>
+  <div class="overview-img" data-aos="fade-left">
+    <img src="overview-img.jpg" alt="Overview Image">
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="choose">
+  <h2>Why Choose Havenedge</h2>
+  <div class="choose-container" data-aos="fade-up">
+    <div class="choose-box"><i class="fas fa-handshake"></i><h3>Reliable Support</h3><p>Round-the-clock assistance and personalized solutions for your property needs.</p></div>
+    <div class="choose-box"><i class="fas fa-shield-alt"></i><h3>Secure Management</h3><p>Advanced systems to protect your investment and ensure transparency.</p></div>
+    <div class="choose-box"><i class="fas fa-user-check"></i><h3>Trusted Experts</h3><p>Experienced professionals with in-depth knowledge of the real estate market.</p></div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section id="contact" class="cta" data-aos="zoom-in">
+  <h2>Ready to Experience Hassle-Free Property Management?</h2>
+  <p>Let Havenedge handle everything while you relax and watch your investment grow.</p>
+  <button>Contact Us</button>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" data-aos="fade-up">
+  <h2>What Our Clients Say</h2>
+  <div class="testimonial-container">
+    <div class="testimonial-box"><p>"Havenedge made renting my property effortless. Their team handles everything!"</p><h4>- A. Sharma</h4></div>
+    <div class="testimonial-box"><p>"Transparent, professional, and reliable — I highly recommend Havenedge."</p><h4>- R. Patel</h4></div>
+    <div class="testimonial-box"><p>"The best property managers I've worked with. Great ROI and stress-free experience."</p><h4>- K. Mehta</h4></div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing" data-aos="fade-up">
+  <h2>Our Pricing Plans</h2>
+  <div class="pricing-container">
+    <div class="price-card">
+      <h3>Basic Plan</h3>
+      <p>Perfect for small property owners</p>
+      <ul>
+        <li>✔ Rent Collection</li>
+        <li>✔ Tenant Management</li>
+        <li>✔ Basic Maintenance</li>
+      </ul>
+      <button>Select Plan</button>
+    </div>
+    <div class="price-card">
+      <h3>Premium Plan</h3>
+      <p>Ideal for investors with multiple properties</p>
+      <ul>
+        <li>✔ Everything in Basic</li>
+        <li>✔ Legal Documentation</li>
+        <li>✔ ROI Optimization</li>
+      </ul>
+      <button>Select Plan</button>
+    </div>
+    <div class="price-card">
+      <h3>Elite Plan</h3>
+      <p>Comprehensive all-in-one management</p>
+      <ul>
+        <li>✔ Full Maintenance</li>
+        <li>✔ Tenant Insurance</li>
+        <li>✔ Investment Consultancy</li>
+      </ul>
+      <button>Select Plan</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" data-aos="fade-up">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h4>Do you handle tenant screening?</h4><p>Yes, we carefully vet every tenant using background and credit checks.</p></div>
+  <div class="faq-item"><h4>How do you manage rent collection?</h4><p>We use a secure online system that automates rent payments and transfers.</p></div>
+  <div class="faq-item"><h4>Can I track my property's performance?</h4><p>Absolutely. We provide detailed monthly reports with occupancy and ROI data.</p></div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" data-aos="fade-up">
+  <h2>Get In Touch</h2>
+  <p>Have questions? Reach out to our team today.</p>
+  <form>
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>&copy; 2025 Havenedge Property Management. All Rights Reserved.</p>
+</footer>
+
+<!-- ===== JS ===== -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 1000, once: false, mirror: true });
+const menuToggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('nav');
+menuToggle.addEventListener('click', () => { nav.classList.toggle('active'); });
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) { nav.classList.add('scrolled'); }
+  else { nav.classList.remove('scrolled'); }
+});
+</script>
+
+</body>
+</html>
